@@ -91,9 +91,9 @@ router.post('/enquiries', async (req, res) => {
     const ip = req.ip, now = Date.now();
     const recent = (hits.get(ip) || []).filter((t) => now - t < 3600000);
     if (recent.length >= 5) return res.status(429).json({ error: 'Too many messages, try later' });
-    const { name, phone, email, message } = req.body || {};
+    const { name, phone, email, subject, message } = req.body || {};
     if (!name || !message) return res.status(400).json({ error: 'Name and message are required' });
-    await Enquiry.create({ name: String(name).slice(0, 100), phone: String(phone || '').slice(0, 30), email: String(email || '').slice(0, 100), message: String(message).slice(0, 2000) });
+    await Enquiry.create({ name: String(name).slice(0, 100), phone: String(phone || '').slice(0, 30), email: String(email || '').slice(0, 100), subject: String(subject || '').slice(0, 100), message: String(message).slice(0, 2000) });
     hits.set(ip, [...recent, now]);
     res.json({ ok: true });
   } catch (e) { res.status(500).json({ error: e.message }); }

@@ -17,10 +17,10 @@ const base = {
     programs: { title: 'Our Programs', subtitle: 'Learning for every age', banner: U('photo-1427504494785-3a9ca7044f45', 1400) },
     facilities: { title: 'Facilities', subtitle: 'Everything students need to grow', banner: U('photo-1588072432836-e10032774350', 1400) },
     teachers: { title: 'Our Teachers', subtitle: 'Experienced and caring educators', banner: U('photo-1509062522246-3755977927d7', 1400) },
-    gallery: { title: 'Gallery', subtitle: 'Moments from our campus', banner: U('photo-1523050854058-8df90110c9f1', 1400) },
+    gallery: { title: 'Gallery', subtitle: 'Moments from our campus', banner: U('photo-1427504494785-3a9ca7044f45', 1400) },
     news: { title: 'School News', subtitle: 'Latest updates from Sunshine School', banner: U('photo-1497633762265-9d179a990aa6', 1400) },
     events: { title: 'Events', subtitle: 'Upcoming and past events', banner: U('photo-1546410531-bb4caa6b424d', 1400) },
-    social: { title: 'Social Updates', subtitle: 'Our latest posts from Instagram and Facebook', banner: U('photo-1523050854058-8df90110c9f1', 1400) },
+    social: { title: 'Social Updates', subtitle: 'Our latest posts from Instagram and Facebook', banner: U('photo-1427504494785-3a9ca7044f45', 1400) },
     contact: { title: 'Contact Us', subtitle: 'We would love to hear from you', banner: U('photo-1571260899304-425eee4c7efc', 1400) }
   },
   about: {
@@ -53,7 +53,7 @@ const base = {
   gallery: [
     { image: U('photo-1503676260728-1c00da094a0b', 700), caption: 'Classroom' },
     { image: U('photo-1497633762265-9d179a990aa6', 700), caption: 'Reading time' },
-    { image: U('photo-1523050854058-8df90110c9f1', 700), caption: 'Annual function' },
+    { image: U('photo-1427504494785-3a9ca7044f45', 700), caption: 'Annual function' },
     { image: U('photo-1546410531-bb4caa6b424d', 700), caption: 'Learning' },
     { image: U('photo-1571260899304-425eee4c7efc', 700), caption: 'Sports day' },
     { image: U('photo-1509062522246-3755977927d7', 700), caption: 'Activities' }
@@ -64,7 +64,7 @@ const base = {
     { title: 'Admissions Open for 2027', date: '01 Oct 2026', desc: 'Admissions for all classes are now open. Visit the school office.', image: U('photo-1503676260728-1c00da094a0b') }
   ],
   events: [
-    { title: 'Annual Day Celebration', date: '15 Dec 2026', desc: 'Cultural programs and prize distribution.', image: U('photo-1523050854058-8df90110c9f1') },
+    { title: 'Annual Day Celebration', date: '15 Dec 2026', desc: 'Cultural programs and prize distribution.', image: U('photo-1427504494785-3a9ca7044f45') },
     { title: 'Science Exhibition', date: '10 Nov 2026', desc: 'Students present their innovative projects.', image: U('photo-1532094349884-543bc11b234d') },
     { title: 'Sports Day', date: '20 Jan 2027', desc: 'Races, team games and medals for all houses.', image: U('photo-1571260899304-425eee4c7efc') }
   ],
@@ -75,4 +75,5 @@ const base = {
 };
 
 // extra editable sections (achievers, campus, visit, home texts) live in defaultExtras.js
-module.exports = { ...base, ...require('./defaultExtras') };
+// richer inner-page content (about, programs, facilities, teachers, gallery, news, events, contact) lives in defaultPages.js
+module.exports = { ...base, ...require('./defaultExtras'), ...require('./defaultPages') };
